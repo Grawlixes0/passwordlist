@@ -26,6 +26,13 @@ if os.path.exists("Password.txt"):
 while MasterKeyVariable:
     os.system('cls')
     if not os.path.exists("MasterKey"):
+
+        if os.path.exists("Password.txt"):
+            print("ОБНАРУЖЕНА ПОПЫТКА ВЗЛОМА! Файл MasterKey был удален.")
+            print("Доступ к существующей базе паролей заблокирован.")
+            input('Нажмите Enter, чтобы продолжить...')
+            exit()
+
         print("Введите новый мастер-ключ")
         masterkey = input('Ввод:')
         EncryptedMaster = Cipher.encrypt(masterkey.encode()).decode()
