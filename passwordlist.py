@@ -9,9 +9,12 @@ KeyFile = open("Key", "rb")
 VariableKey = KeyFile.read()
 KeyFile.close()
 Cipher = Fernet(VariableKey)
+MasterKeyVariable = True
 WhileCheck = True
 Code = None
 NewPassword = None
+CorrectMasterKey = None
+TestMasterKey = None
 PasswordList = []
 if os.path.exists("Password.txt"):
     ReadFile = open("Password.txt", "r")
@@ -20,7 +23,30 @@ if os.path.exists("Password.txt"):
         decrypted_password = Cipher.decrypt(encrypted_line.encode()).decode()
         PasswordList.append(decrypted_password)
     ReadFile.close()
-while WhileCheck:
+while MasterKeyVariable:
+    os.system('cls')
+    if not os.path.exists("MasterKey"):
+        print("Введите новый мастер-ключ")
+        masterkey = input('Ввод:')
+        EncryptedMaster = Cipher.encrypt(masterkey.encode()).decode()
+        MasterFile = open("MasterKey", "w")
+        MasterFile.write(EncryptedMaster)
+        MasterFile.close()
+        print("Мастер ключ был добавлен!")
+        input('Нажмите Enter, чтобы продолжить работу программы')
+    elif  os.path.exists("MasterKey"):
+        print("Введите мастер-ключ, чтобы продолжить")
+        TestMasterKey = input('Ввод:')
+        MasterFile = open("MasterKey", "r")
+        SavedMasterEncrypted = MasterFile.read().strip()
+        MasterFile.close()
+        CorrectMasterKey = Cipher.decrypt(SavedMasterEncrypted.encode()).decode()
+    if TestMasterKey == CorrectMasterKey:
+            MasterKeyVariable = False  
+    else:
+            print("Мастер-ключ введён неверно!")
+            input('Нажмите Enter, чтобы попробовать снова...')
+while WhileCheck: 
     os.system('cls')
     print("-----Меню-----\nВыберите и введите значение переменной \n1-сохранение нового пароля \n2-список поролей \n3-зашершить программу ")
     Code = input('Ввод:')
